@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测评助手</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>测评助手</h1>
+            <div class="status" id="status">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span class="status-text" id="statusText">就绪</span>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="control-section">
+                <h2>功能控制</h2>
+                <div class="button-group">
+                    <button id="recordBtn" class="btn btn-record">
+                        <span class="btn-icon">🔴</span>
+                        <span class="btn-text">开始记录</span>
+                    </button>
+                    <button id="autoFillBtn" class="btn btn-autofill">
+                        <span class="btn-icon">🤖</span>
+                        <span class="btn-text">自动填写</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <h2>数据统计</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalAnswers">0</span>
+                        <span class="stat-label">已记录答案</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="lastUpdated">从未</span>
+                        <span class="stat-label">最后更新</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="llm-section">
+                <h2>AI智能设置</h2>
+                <div class="toggle-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="llmEnabled">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">启用AI推理</span>
+                    </label>
+                </div>
+                <div class="llm-config" id="llmConfig" style="display: none;">
+                    <div class="form-group">
+                        <label for="apiUrl">API地址:</label>
+                        <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions">
+                    </div>
+                    <div class="form-group">
+                        <label for="apiKey">API密钥:</label>
+                        <input type="password" id="apiKey" placeholder="sk-...">
+                    </div>
+                    <div class="form-group">
+                        <label for="model">模型:</label>
+                        <select id="model">
+                            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="claude-3-sonnet">Claude-3 Sonnet</option>
+                        </select>
+                    </div>
+                    <button id="saveConfigBtn" class="btn btn-save">保存配置</button>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <h2>数据管理</h2>
+                <div class="button-group">
+                    <button id="exportBtn" class="btn btn-export">
+                        <span class="btn-icon">📤</span>
+                        <span class="btn-text">导出数据</span>
+                    </button>
+                    <button id="importBtn" class="btn btn-import">
+                        <span class="btn-icon">📥</span>
+                        <span class="btn-text">导入数据</span>
+                    </button>
+                    <button id="clearBtn" class="btn btn-clear">
+                        <span class="btn-icon">🗑️</span>
+                        <span class="btn-text">清空数据</span>
+                    </button>
+                </div>
+                <input type="file" id="fileInput" accept=".json" style="display: none;">
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>使用说明：先手动填写1-2次建立数据库，然后可启用自动填写</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
